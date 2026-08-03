@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:fixed;top:{{ navTop }};left:16px;right:16px;z-index:50;display:flex;justify-content:center;pointer-events:none;">
+  <div style="{{ pillStyle }}">
+    <a href="./Home.dc.html" style="display:flex;align-items:center;text-decoration:none;justify-self:start;">
+      <img src="{{ logoSrc }}" alt="Élora Aesthetic Clinic" style="height:{{ logoHeight }};width:auto;display:block;"/>
+    </a>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Menu" style="justify-self:center;background:none;border:none;width:44px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;">
+        <span style="width:22px;height:1.5px;background:{{ navColor }};display:block;"></span>
+        <span style="width:22px;height:1.5px;background:{{ navColor }};display:block;"></span>
+      </button>
+    </sc-if>
+    <nav style="display:{{ navDisplay }};align-items:center;gap:40px;justify-self:center;">
+      <a href="./Home.dc.html" style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:{{ navColor }};padding-bottom:4px;border-bottom:{{ homeBorder }};transition:border-color 0.25s;" style-hover="border-color:{{ navColor }};">Home</a>
+      <a href="./Servicos.dc.html" style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:{{ navColor }};padding-bottom:4px;border-bottom:{{ servicosBorder }};transition:border-color 0.25s;" style-hover="border-color:{{ navColor }};">Tratamentos</a>
+      <a href="./Sobre.dc.html" style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:{{ navColor }};padding-bottom:4px;border-bottom:{{ sobreBorder }};transition:border-color 0.25s;" style-hover="border-color:{{ navColor }};">Sobre</a>
+      <a href="./Contato.dc.html" style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:{{ navColor }};padding-bottom:4px;border-bottom:{{ contatoBorder }};transition:border-color 0.25s;" style-hover="border-color:{{ navColor }};">Contato</a>
+    </nav>
+    <a href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:{{ ctaTextColor }};background:{{ ctaBg }};padding:{{ ctaPad }};border-radius:999px;white-space:nowrap;justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:38px;box-sizing:border-box;transition:transform 0.25s;" style-hover="transform:translateY(-1px);">Agendar</a>
+  </div>
+</div>
+
+<sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:49;background:oklch(0.08 0.015 40 / 0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;">
+    <a href="./Home.dc.html" style="font-family:'Playfair Display',serif;font-size:22px;color:oklch(0.97 0.012 75);">Home</a>
+    <a href="./Servicos.dc.html" style="font-family:'Playfair Display',serif;font-size:22px;color:oklch(0.97 0.012 75);">Tratamentos</a>
+    <a href="./Sobre.dc.html" style="font-family:'Playfair Display',serif;font-size:22px;color:oklch(0.97 0.012 75);">Sobre</a>
+    <a href="./Contato.dc.html" style="font-family:'Playfair Display',serif;font-size:22px;color:oklch(0.97 0.012 75);">Contato</a>
+    <a href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="margin-top:14px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:oklch(0.17 0.015 50);background:oklch(0.97 0.012 75);padding:15px 32px;border-radius:999px;">Agendar Avaliação</a>
+    <button onClick="{{ toggleMenu }}" aria-label="Fechar" style="position:absolute;top:18px;right:18px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:oklch(0.97 0.012 75);font-size:28px;line-height:1;cursor:pointer;">×</button>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;activePage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;home&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;servicos&quot;,&quot;sobre&quot;,&quot;contato&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5511999999999&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;whatsappMessage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Olá Elora, gostaria de agendar uma avaliação!&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { scrolled: false, width: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
+  componentDidMount() {
+    window.addEventListener('scroll', this.onScroll);
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+  }
+  onScroll = () => {
+    const s = window.scrollY > 60;
+    if (s !== this.state.scrolled) this.setState({ scrolled: s });
+  };
+  onResize = () => {
+    if (window.innerWidth !== this.state.width) this.setState({ width: window.innerWidth });
+  };
+  renderVals() {
+    const number = this.props.whatsappNumber ?? '5511999999999';
+    const message = this.props.whatsappMessage ?? 'Olá Elora, gostaria de agendar uma avaliação!';
+    const whatsappUrl = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+    const scrolled = this.state.scrolled;
+    const isMobile = this.state.width <= 760;
+    const mobileMenuOpen = isMobile && this.state.menuOpen;
+    const toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+    const activePage = this.props.activePage ?? 'home';
+
+    const pillStyle = {
+      pointerEvents: 'auto',
+      display: 'grid', gridTemplateColumns: isMobile ? '1fr auto auto' : '1fr auto 1fr', alignItems: 'center', columnGap: isMobile ? '14px' : '24px',
+      width: '100%', maxWidth: '1120px', padding: isMobile ? '8px 18px' : '9px 34px', borderRadius: '999px',
+      background: scrolled ? 'oklch(0.97 0.012 75 / 0.82)' : 'oklch(0.1 0.017 40 / 0.6)',
+      backdropFilter: 'blur(22px) saturate(160%)',
+      WebkitBackdropFilter: 'blur(22px) saturate(160%)',
+      border: scrolled ? '1px solid oklch(0.9 0.012 55 / 0.6)' : '1px solid oklch(0.97 0.012 75 / 0.14)',
+      boxShadow: scrolled ? '0 8px 32px oklch(0.15 0.02 40 / 0.08)' : '0 8px 32px oklch(0.15 0.02 40 / 0.1)',
+      transition: 'background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease',
+      animation: 'fadeUp 0.8s ease-out both',
+    };
+    const navColor = scrolled ? 'oklch(0.22 0.02 50)' : 'oklch(0.97 0.012 75)';
+    const ctaBg = scrolled ? 'oklch(0.5 0.11 35)' : 'oklch(0.97 0.012 75)';
+    const ctaTextColor = scrolled ? 'oklch(0.97 0.012 75)' : 'oklch(0.17 0.015 50)';
+    const logoSrc = scrolled ? './assets/elora-logo-dark.png' : './assets/elora-logo-white.png';
+    const navTop = isMobile ? '14px' : '22px';
+    const logoHeight = isMobile ? '32px' : '42px';
+    const navDisplay = isMobile ? 'none' : 'flex';
+    const ctaPad = isMobile ? '9px 16px' : '11px 24px';
+    const activeBorder = '1.5px solid ' + navColor;
+    const inactiveBorder = '1.5px solid transparent';
+    return {
+      whatsappUrl, pillStyle, navColor, ctaBg, ctaTextColor, logoSrc, isMobile, mobileMenuOpen, toggleMenu,
+      navTop, logoHeight, navDisplay, ctaPad,
+      homeBorder: activePage === 'home' ? activeBorder : inactiveBorder,
+      servicosBorder: activePage === 'servicos' ? activeBorder : inactiveBorder,
+      sobreBorder: activePage === 'sobre' ? activeBorder : inactiveBorder,
+      contatoBorder: activePage === 'contato' ? activeBorder : inactiveBorder,
+    };
+  }
+}
+</script>
+</body>
+</html>

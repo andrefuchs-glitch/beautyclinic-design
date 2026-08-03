@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<footer style="background:oklch(0.13 0.014 50);padding:{{ footerPad }};margin-top:auto;position:relative;overflow:hidden;">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:{{ footerCols }};gap:{{ footerGap }};position:relative;">
+    <div>
+      <img src="./assets/elora-logo-white.png" alt="Élora Aesthetic Clinic" style="height:36px;width:auto;display:block;"/>
+      <p style="font-size:13.5px;line-height:1.8;color:oklch(0.62 0.02 60);margin:18px 0 0;max-width:280px;">Estética com sensibilidade — ciência e acolhimento para revelar a sua essência.</p>
+    </div>
+    <div>
+      <h4 style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin:0 0 20px;color:oklch(0.68 0.1 38);">Navegação</h4>
+      <div style="display:flex;flex-direction:column;gap:15px;">
+        <a href="./Home.dc.html" style="font-size:14.5px;color:oklch(0.76 0.02 60);padding:4px 0;">Home</a>
+        <a href="./Servicos.dc.html" style="font-size:14.5px;color:oklch(0.76 0.02 60);padding:4px 0;">Tratamentos</a>
+        <a href="./Sobre.dc.html" style="font-size:14.5px;color:oklch(0.76 0.02 60);padding:4px 0;">Sobre</a>
+        <a href="./Contato.dc.html" style="font-size:14.5px;color:oklch(0.76 0.02 60);padding:4px 0;">Contato</a>
+      </div>
+    </div>
+    <div>
+      <h4 style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin:0 0 20px;color:oklch(0.68 0.1 38);">Contato</h4>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:oklch(0.76 0.02 60);">
+        <span>Avenida Atlântica, 1200 – Centro, Balneário Camboriú – SC</span>
+        <a href="tel:+554733670022" style="color:oklch(0.76 0.02 60);">(47) 3367-0022</a>
+        <a href="mailto:contato@eloraclinic.com.br" style="color:oklch(0.76 0.02 60);">contato@eloraclinic.com.br</a>
+      </div>
+    </div>
+    <div>
+      <h4 style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin:0 0 20px;color:oklch(0.68 0.1 38);">Horário</h4>
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:oklch(0.76 0.02 60);margin-bottom:24px;">
+        <span>Seg – Sex: 9h às 19h</span>
+        <span>Sáb: 9h às 13h</span>
+      </div>
+      <div style="display:flex;gap:20px;">
+        <a href="https://instagram.com/eloraclinic" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;letter-spacing:0.05em;color:oklch(0.68 0.1 38);">Instagram</a>
+        <a href="https://facebook.com/eloraclinic" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;letter-spacing:0.05em;color:oklch(0.68 0.1 38);">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1320px;margin:60px auto 0;padding:26px 0;border-top:1px solid oklch(0.28 0.015 50);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:oklch(0.5 0.02 55);position:relative;">
+    <span>© 2026 Elora Aesthetic Clinic. Todos os direitos reservados.</span>
+    <span>Feito com cuidado.</span>
+  </div>
+  <img src="./assets/elora-logo-white.png" alt="" style="display:block;width:60%;max-width:640px;margin:8px auto 0;opacity:0.05;pointer-events:none;" loading="lazy"/>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { width: typeof window !== 'undefined' ? window.innerWidth : 1440 };
+  componentDidMount() {
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+  }
+  onResize = () => {
+    if (window.innerWidth !== this.state.width) this.setState({ width: window.innerWidth });
+  };
+  renderVals() {
+    const isMobile = this.state.width <= 760;
+    return {
+      footerPad: isMobile ? '60px 24px 0' : '88px 56px 0',
+      footerCols: isMobile ? '1fr' : '1.4fr 1fr 1fr 1fr',
+      footerGap: isMobile ? '36px' : '48px',
+    };
+  }
+}
+</script>
+</body>
+</html>
